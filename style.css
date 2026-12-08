@@ -531,8 +531,170 @@ body {
   line-height: 1.55;
   letter-spacing: 0.03em;
   color: var(--text-secondary);
-  margin-bottom: 36px;
+  margin-bottom: 24px;
   animation: fadeSlideUp 0.9s var(--ease-out-expo) 0.24s both;
+}
+
+/* ---------- Difficulty Selection System ---------- */
+
+.difficulty-selector {
+  width: 100%;
+  max-width: 720px;
+  margin-bottom: 28px;
+  animation: fadeSlideUp 0.9s var(--ease-out-expo) 0.28s both;
+}
+
+.difficulty-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.difficulty-header .mono-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+}
+
+.difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.diff-btn {
+  --diff-accent: var(--neon-blue);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  text-align: left;
+  background: rgba(11, 12, 24, 0.72);
+  border: 1px solid rgba(168, 85, 247, 0.24);
+  color: var(--text-primary);
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  clip-path: polygon(
+    12px 0, 100% 0, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 0 100%, 0 12px
+  );
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    border-color 0.28s ease,
+    background 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.diff-btn[data-difficulty='easy'] {
+  --diff-accent: var(--neon-blue);
+}
+
+.diff-btn[data-difficulty='medium'] {
+  --diff-accent: var(--neon-purple);
+}
+
+.diff-btn[data-difficulty='hard'] {
+  --diff-accent: var(--neon-pink);
+}
+
+.diff-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--diff-accent);
+  box-shadow: 0 0 10px var(--diff-accent);
+  transition: width 0.32s var(--ease-out-expo);
+}
+
+.diff-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.diff-code {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+
+.diff-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.diff-name {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.diff-meta {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.25;
+}
+
+.diff-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--diff-accent);
+  background: rgba(16, 18, 36, 0.88);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 18px color-mix(in srgb, var(--diff-accent) 22%, transparent);
+}
+
+.diff-btn:hover::before {
+  width: 45%;
+}
+
+.diff-btn.is-selected {
+  border-color: var(--diff-accent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--diff-accent) 14%, rgba(12, 13, 28, 0.92)),
+    rgba(10, 10, 22, 0.95)
+  );
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.55),
+    0 0 24px color-mix(in srgb, var(--diff-accent) 28%, transparent);
+}
+
+.diff-btn.is-selected::before {
+  width: 100%;
+}
+
+.diff-btn.is-selected .diff-code,
+.diff-btn.is-selected .diff-name {
+  color: var(--diff-accent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--diff-accent) 45%, transparent);
+}
+
+.diff-btn.is-selected .diff-dot {
+  background: var(--diff-accent);
+  box-shadow: 0 0 10px var(--diff-accent), 0 0 18px var(--diff-accent);
+  transform: scale(1.1);
+}
+
+.diff-btn:focus-visible {
+  outline: 2px solid var(--diff-accent);
+  outline-offset: 4px;
 }
 
 /* ---------- START CHALLENGE CTA Button ---------- */
@@ -542,8 +704,8 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  margin-bottom: 48px;
-  animation: fadeSlideUp 0.9s var(--ease-out-expo) 0.32s both;
+  margin-bottom: 36px;
+  animation: fadeSlideUp 0.9s var(--ease-out-expo) 0.34s both;
 }
 
 .start-btn {
@@ -1398,6 +1560,12 @@ body {
 /* ---------- Responsive Breakpoints ---------- */
 
 @media (max-width: 860px) {
+  .difficulty-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
   .telemetry-strip {
     grid-template-columns: 1fr;
     max-width: 500px;

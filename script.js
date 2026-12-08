@@ -251,36 +251,96 @@
     }
   }
 
-  /* ---------- Puzzle Data (Increasing Difficulty) ---------- */
-  const PUZZLES = [
-    {
-      level: 'LEVEL 01',
-      tier: 'TIER 01 // STANDARD',
-      sequence: [2, 6, 12, 20, 30],
-      options: [36, 40, 42, 44],
-      answer: 42,
-      timeLimit: 30,
-      explanation: 'Differences increase by +2 at each step (+4, +6, +8, +10, +12).',
-    },
-    {
-      level: 'LEVEL 02',
-      tier: 'TIER 02 // ELEVATED',
-      sequence: [3, 7, 15, 31, 63],
-      options: [95, 125, 127, 129],
-      answer: 127,
-      timeLimit: 30,
-      explanation: 'Each node doubles the previous value and adds 1 (63 × 2 + 1 = 127).',
-    },
-    {
-      level: 'LEVEL 03',
-      tier: 'TIER 03 // CRITICAL',
-      sequence: [1, 4, 13, 40, 121],
-      options: [242, 363, 364, 484],
-      answer: 364,
-      timeLimit: 35,
-      explanation: 'Each node triples the previous value and adds 1 (121 × 3 + 1 = 364).',
-    },
-  ];
+  /* ---------- Puzzle Data by Difficulty (Easy, Medium, Hard) ---------- */
+  const PUZZLE_SETS = {
+    easy: [
+      {
+        level: 'LEVEL 01',
+        tier: 'EASY // TIER 01',
+        sequence: [2, 6, 12, 20, 30],
+        options: [36, 40, 42, 44],
+        answer: 42,
+        timeLimit: 30,
+        explanation: 'Differences increase by +2 at each step (+4, +6, +8, +10, +12).',
+      },
+      {
+        level: 'LEVEL 02',
+        tier: 'EASY // TIER 02',
+        sequence: [5, 10, 20, 35, 55],
+        options: [70, 75, 80, 85],
+        answer: 80,
+        timeLimit: 30,
+        explanation: 'Differences increase by +5 at each step (+5, +10, +15, +20, +25).',
+      },
+      {
+        level: 'LEVEL 03',
+        tier: 'EASY // TIER 03',
+        sequence: [4, 9, 16, 25, 36],
+        options: [45, 47, 49, 52],
+        answer: 49,
+        timeLimit: 30,
+        explanation: 'Consecutive perfect squares (2², 3², 4², 5², 6², 7² = 49).',
+      },
+    ],
+    medium: [
+      {
+        level: 'LEVEL 01',
+        tier: 'MEDIUM // TIER 01',
+        sequence: [3, 7, 15, 31, 63],
+        options: [95, 125, 127, 129],
+        answer: 127,
+        timeLimit: 30,
+        explanation: 'Each node doubles the previous value and adds 1 (63 × 2 + 1 = 127).',
+      },
+      {
+        level: 'LEVEL 02',
+        tier: 'MEDIUM // TIER 02',
+        sequence: [1, 8, 27, 64, 125],
+        options: [196, 216, 225, 243],
+        answer: 216,
+        timeLimit: 30,
+        explanation: 'Consecutive perfect cubes (1³, 2³, 3³, 4³, 5³, 6³ = 216).',
+      },
+      {
+        level: 'LEVEL 03',
+        tier: 'MEDIUM // TIER 03',
+        sequence: [1, 4, 13, 40, 121],
+        options: [242, 363, 364, 484],
+        answer: 364,
+        timeLimit: 35,
+        explanation: 'Each node triples the previous value and adds 1 (121 × 3 + 1 = 364).',
+      },
+    ],
+    hard: [
+      {
+        level: 'LEVEL 01',
+        tier: 'HARD // TIER 01',
+        sequence: [2, 4, 12, 48, 240],
+        options: [720, 960, 1200, 1440],
+        answer: 1440,
+        timeLimit: 30,
+        explanation: 'The multiplier increases by +1 each step (×2, ×3, ×4, ×5, ×6 = 1440).',
+      },
+      {
+        level: 'LEVEL 02',
+        tier: 'HARD // TIER 02',
+        sequence: [2, 6, 15, 31, 56],
+        options: [81, 88, 92, 98],
+        answer: 92,
+        timeLimit: 35,
+        explanation: 'Differences are consecutive squares (+4, +9, +16, +25, +36 → 56 + 36 = 92).',
+      },
+      {
+        level: 'LEVEL 03',
+        tier: 'HARD // TIER 03',
+        sequence: [2, 10, 30, 68, 130],
+        options: [196, 216, 222, 240],
+        answer: 222,
+        timeLimit: 35,
+        explanation: 'Each term follows n³ + n (1³+1, 2³+2, 3³+3, 4³+4, 5³+5, 6³+6 = 222).',
+      },
+    ],
+  };
 
   /* ---------- Interactive Controls & Puzzle Game Engine ---------- */
   function initGameEngine() {
@@ -288,6 +348,7 @@
     const gameScreen = document.getElementById('game-screen');
     const resultsScreen = document.getElementById('results-screen');
 
+    const diffButtons = document.querySelectorAll('.diff-btn');
     const startBtn = document.getElementById('start-btn');
     const abortBtn = document.getElementById('abort-btn');
     const nextBtn = document.getElementById('next-btn');
@@ -318,6 +379,8 @@
     const resultsSummaryEl = document.getElementById('results-summary');
     const resultsBreakdownEl = document.getElementById('results-breakdown');
 
+    let selectedDifficulty = 'easy';
+    let currentPuzzles = PUZZLE_SETS[selectedDifficulty];
     let currentIndex = 0;
     let score = 0;
     let timeLeft = 0;
@@ -342,6 +405,27 @@
     if (startBtn) {
       startBtn.addEventListener('mouseenter', () => AudioEngine.hover());
     }
+
+    /* Difficulty Selection Controls */
+    function selectDifficulty(levelKey) {
+      if (!PUZZLE_SETS[levelKey]) return;
+      selectedDifficulty = levelKey;
+      currentPuzzles = PUZZLE_SETS[levelKey];
+
+      diffButtons.forEach((btn) => {
+        const isMatch = btn.dataset.difficulty === levelKey;
+        btn.classList.toggle('is-selected', isMatch);
+        btn.setAttribute('aria-pressed', String(isMatch));
+      });
+    }
+
+    diffButtons.forEach((btn) => {
+      btn.addEventListener('mouseenter', () => AudioEngine.hover());
+      btn.addEventListener('click', () => {
+        AudioEngine.activate();
+        selectDifficulty(btn.dataset.difficulty);
+      });
+    });
 
     function switchScreen(nextScreen) {
       if (!nextScreen || nextScreen === activeScreen) return;
@@ -486,7 +570,7 @@
       hasAnswered = true;
       stopTimer();
 
-      const puzzle = PUZZLES[currentIndex];
+      const puzzle = currentPuzzles[currentIndex];
       const isCorrect = selectedValue === puzzle.answer;
 
       lockOptions(puzzle.answer, selectedValue);
@@ -537,7 +621,7 @@
       if (hasAnswered) return;
       hasAnswered = true;
 
-      const puzzle = PUZZLES[currentIndex];
+      const puzzle = currentPuzzles[currentIndex];
       lockOptions(puzzle.answer, null);
 
       if (targetNodeEl) {
@@ -567,22 +651,22 @@
     }
 
     function loadPuzzle(index) {
-      const puzzle = PUZZLES[index];
+      const puzzle = currentPuzzles[index];
       if (!puzzle) return;
 
       hasAnswered = false;
 
       if (levelEl) levelEl.textContent = puzzle.level;
       if (difficultyEl) difficultyEl.textContent = puzzle.tier;
-      if (counterEl) counterEl.textContent = `PUZZLE ${index + 1} OF ${PUZZLES.length}`;
+      if (counterEl) counterEl.textContent = `PUZZLE ${index + 1} OF ${currentPuzzles.length}`;
       if (progressFillEl) {
-        progressFillEl.style.width = `${((index + 1) / PUZZLES.length) * 100}%`;
+        progressFillEl.style.width = `${((index + 1) / currentPuzzles.length) * 100}%`;
       }
 
       if (feedbackBoxEl) feedbackBoxEl.hidden = true;
       if (nextBtn) nextBtn.disabled = true;
       if (nextBtnLabel) {
-        nextBtnLabel.textContent = index === PUZZLES.length - 1 ? 'VIEW RESULTS' : 'NEXT PUZZLE';
+        nextBtnLabel.textContent = index === currentPuzzles.length - 1 ? 'VIEW RESULTS' : 'NEXT PUZZLE';
       }
 
       renderSequence(puzzle.sequence);
@@ -592,25 +676,27 @@
 
     function showResults() {
       stopTimer();
+      const totalPuzzles = currentPuzzles.length;
       const solvedCount = resultsHistory.filter((item) => item.correct).length;
-      const accuracy = Math.round((solvedCount / PUZZLES.length) * 100);
+      const accuracy = Math.round((solvedCount / totalPuzzles) * 100);
+      const diffLabel = selectedDifficulty.toUpperCase();
 
       let rank = 'SYSTEM REBOOT';
-      let summary = 'Signal link unstable. Recalibrate your pattern recognition and run the trace again.';
+      let summary = `${diffLabel} protocol link unstable. Recalibrate your pattern recognition and run the trace again.`;
 
-      if (solvedCount === 3) {
+      if (solvedCount === totalPuzzles) {
         rank = 'NEURAL ARCHITECT';
-        summary = 'Flawless cognitive sync across all three cipher tiers. Maximum grid clearance achieved.';
+        summary = `Flawless cognitive sync across all ${diffLabel} cipher tiers. Maximum grid clearance achieved.`;
       } else if (solvedCount === 2) {
         rank = 'GRID OPERATIVE';
-        summary = 'Strong neural decryption performance. One sequence node escaped full synchronization.';
+        summary = `Strong ${diffLabel} decryption performance. One sequence node escaped full synchronization.`;
       } else if (solvedCount === 1) {
         rank = 'SIGNAL RUNNER';
-        summary = 'Partial trace established. Continue training to master high-tier sequence encryption.';
+        summary = `Partial ${diffLabel} trace established. Continue training to master higher-tier encryption.`;
       }
 
       if (finalScoreEl) finalScoreEl.textContent = String(score).padStart(4, '0');
-      if (finalSolvedEl) finalSolvedEl.textContent = `${solvedCount} / ${PUZZLES.length}`;
+      if (finalSolvedEl) finalSolvedEl.textContent = `${solvedCount} / ${totalPuzzles}`;
       if (finalAccuracyEl) finalAccuracyEl.textContent = `${accuracy}%`;
       if (resultsRankEl) resultsRankEl.textContent = rank;
       if (resultsSummaryEl) resultsSummaryEl.textContent = summary;
@@ -643,6 +729,7 @@
     }
 
     function startGame() {
+      currentPuzzles = PUZZLE_SETS[selectedDifficulty];
       currentIndex = 0;
       score = 0;
       resultsHistory = [];
@@ -669,7 +756,7 @@
         AudioEngine.activate();
         currentIndex += 1;
 
-        if (currentIndex < PUZZLES.length) {
+        if (currentIndex < currentPuzzles.length) {
           loadPuzzle(currentIndex);
         } else {
           showResults();

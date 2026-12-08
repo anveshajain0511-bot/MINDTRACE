@@ -93,6 +93,56 @@
         Decode the hidden neural pathways. Synchronize fractured nodes under pressure and outthink the grid before the signal collapses.
       </p>
 
+      <!-- Difficulty Selection System -->
+      <section class="difficulty-selector" aria-label="Select difficulty level">
+        <div class="difficulty-header">
+          <span class="mono-label">PROTOCOL_TIER // SELECT DIFFICULTY</span>
+        </div>
+        <div class="difficulty-grid" role="group" aria-label="Difficulty options">
+          <button
+            type="button"
+            class="diff-btn is-selected"
+            data-difficulty="easy"
+            aria-pressed="true"
+          >
+            <span class="diff-top">
+              <span class="diff-code">TIER_01</span>
+              <span class="diff-dot" aria-hidden="true"></span>
+            </span>
+            <span class="diff-name">EASY</span>
+            <span class="diff-meta">Standard progressions</span>
+          </button>
+
+          <button
+            type="button"
+            class="diff-btn"
+            data-difficulty="medium"
+            aria-pressed="false"
+          >
+            <span class="diff-top">
+              <span class="diff-code">TIER_02</span>
+              <span class="diff-dot" aria-hidden="true"></span>
+            </span>
+            <span class="diff-name">MEDIUM</span>
+            <span class="diff-meta">Recursive &amp; cubic nodes</span>
+          </button>
+
+          <button
+            type="button"
+            class="diff-btn"
+            data-difficulty="hard"
+            aria-pressed="false"
+          >
+            <span class="diff-top">
+              <span class="diff-code">TIER_03</span>
+              <span class="diff-dot" aria-hidden="true"></span>
+            </span>
+            <span class="diff-name">HARD</span>
+            <span class="diff-meta">Higher-order sequences</span>
+          </button>
+        </div>
+      </section>
+
       <!-- Primary Call to Action -->
       <div class="cta-zone">
         <button type="button" class="start-btn" id="start-btn">
