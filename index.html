@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINDTRACE // Neural Puzzle Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Neural Canvas & Atmospheric Layers -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-purple" aria-hidden="true"></div>
+  <div class="bg-orb orb-blue" aria-hidden="true"></div>
+  <div class="bg-orb orb-pink" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- HUD Corner Reticles -->
+  <div class="hud-frame" aria-hidden="true">
+    <div class="corner corner-tl">
+      <span class="corner-code">SEC_09 // LINK</span>
+    </div>
+    <div class="corner corner-tr">
+      <span class="corner-code" id="hud-coords">X: 000.0 // Y: 000.0</span>
+    </div>
+    <div class="corner corner-bl">
+      <span class="corner-code">SYNC: 99.84%</span>
+    </div>
+    <div class="corner corner-br">
+      <span class="corner-code">BUILD v0.1.0</span>
+    </div>
+  </div>
+
+  <!-- Main Interface Shell -->
+  <div class="app-shell">
+    <!-- Top Telemetry Bar -->
+    <header class="top-hud">
+      <div class="hud-group">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span class="mono-label">NEURAL_CORE // ONLINE</span>
+        </div>
+        <span class="hud-divider" aria-hidden="true"></span>
+        <span class="hud-meta">SECTOR 04-A</span>
+      </div>
+
+      <div class="hud-group">
+        <span class="hud-clock mono-label" id="hud-clock">00:00:00 UTC</span>
+        <button
+          type="button"
+          class="audio-toggle"
+          id="audio-toggle"
+          aria-pressed="true"
+          title="Toggle synthesized interface audio"
+        >
+          <span class="audio-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="mono-label" id="audio-label">SFX: ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Screen 1: Landing Page (Preserved) -->
+    <main class="hero screen is-active" id="landing-screen">
+      <div class="protocol-tag">
+        <span class="bracket">[</span>
+        <span class="tag-text">COGNITIVE DECRYPTION INTERFACE</span>
+        <span class="bracket">]</span>
+      </div>
+
+      <div class="title-stack">
+        <span class="title-ghost" aria-hidden="true">MINDTRACE</span>
+        <h1 class="hero-title" data-text="MINDTRACE">MINDTRACE</h1>
+      </div>
+
+      <div class="trace-divider" aria-hidden="true">
+        <span class="trace-node"></span>
+        <span class="trace-line"></span>
+        <span class="trace-core">TRACE_SEQ_01</span>
+        <span class="trace-line"></span>
+        <span class="trace-node"></span>
+      </div>
+
+      <p class="hero-subtitle">
+        Decode the hidden neural pathways. Synchronize fractured nodes under pressure and outthink the grid before the signal collapses.
+      </p>
+
+      <!-- Primary Call to Action -->
+      <div class="cta-zone">
+        <button type="button" class="start-btn" id="start-btn">
+          <span class="btn-glow" aria-hidden="true"></span>
+          <span class="btn-scan" aria-hidden="true"></span>
+          <span class="btn-corners" aria-hidden="true"></span>
+          <span class="btn-content">
+            <span class="btn-prefix">01 //</span>
+            <span class="btn-label">START CHALLENGE</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 12H19M19 12L13 6M19 12L13 18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="square"
+              />
+            </svg>
+          </span>
+        </button>
+        <p class="cta-hint mono-label">PRESS [ENTER] OR CLICK TO INITIALIZE LINK</p>
+      </div>
+
+      <!-- Compact System Preview Modules -->
+      <section class="telemetry-strip" aria-label="Protocol overview">
+        <article class="telemetry-card">
+          <div class="card-head">
+            <span class="card-id">MOD_01</span>
+            <span class="card-badge badge-blue">ACTIVE</span>
+          </div>
+          <h2 class="card-title">Pattern Matrix</h2>
+          <p class="card-desc">Isolate recursive sequences hidden inside shifting cipher grids.</p>
+          <div class="card-bar"><span style="width: 82%"></span></div>
+        </article>
+
+        <article class="telemetry-card">
+          <div class="card-head">
+            <span class="card-id">MOD_02</span>
+            <span class="card-badge badge-purple">CALIBRATED</span>
+          </div>
+          <h2 class="card-title">Signal Routing</h2>
+          <p class="card-desc">Bridge severed synaptic paths without triggering firewall cascades.</p>
+          <div class="card-bar"><span style="width: 68%"></span></div>
+        </article>
+
+        <article class="telemetry-card">
+          <div class="card-head">
+            <span class="card-id">MOD_03</span>
+            <span class="card-badge badge-pink">STANDBY</span>
+          </div>
+          <h2 class="card-title">Memory Pulse</h2>
+          <p class="card-desc">Retain fleeting light traces as clock latency accelerates.</p>
+          <div class="card-bar"><span style="width: 94%"></span></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Screen 2: Active Puzzle Chamber -->
+    <section class="game-screen screen" id="game-screen" hidden aria-label="Puzzle interface">
+      <div class="game-hud">
+        <div class="game-hud-item">
+          <span class="mono-label">SEQUENCE</span>
+          <strong class="hud-value accent-blue" id="game-level">LEVEL 01</strong>
+        </div>
+
+        <div class="game-hud-item">
+          <span class="mono-label">TIME LEFT</span>
+          <strong class="hud-value" id="game-timer">30s</strong>
+        </div>
+
+        <div class="game-hud-item">
+          <span class="mono-label">SCORE</span>
+          <strong class="hud-value accent-pink" id="game-score">0000</strong>
+        </div>
+
+        <button type="button" class="abort-btn" id="abort-btn">EXIT</button>
+      </div>
+
+      <div class="level-progress-track" aria-hidden="true">
+        <div class="level-progress-fill" id="level-progress-fill"></div>
+      </div>
+
+      <div class="puzzle-panel">
+        <div class="puzzle-meta">
+          <span class="mono-label accent-blue" id="puzzle-difficulty">TIER 01 // STANDARD</span>
+          <span class="mono-label" id="puzzle-counter">PUZZLE 1 OF 3</span>
+        </div>
+
+        <h2 class="puzzle-prompt" id="puzzle-prompt">DECODE THE NEXT NODE IN THE SEQUENCE</h2>
+
+        <!-- Number Pattern Sequence Nodes -->
+        <div class="sequence-row" id="sequence-row" aria-live="polite"></div>
+
+        <!-- Four Answer Options -->
+        <div class="options-grid" id="options-grid"></div>
+
+        <!-- Immediate Feedback Banner -->
+        <div class="feedback-box" id="feedback-box" hidden aria-live="polite">
+          <span class="feedback-status" id="feedback-status"></span>
+          <p class="feedback-detail" id="feedback-detail"></p>
+        </div>
+
+        <div class="puzzle-actions">
+          <button type="button" class="next-btn" id="next-btn" disabled>
+            <span class="btn-label-sm" id="next-btn-label">NEXT PUZZLE</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 12H19M19 12L13 6M19 12L13 18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="square"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Final Results Screen -->
+    <section class="results-screen screen" id="results-screen" hidden aria-label="Mission results">
+      <div class="results-panel">
+        <div class="protocol-tag results-tag">
+          <span class="bracket">[</span>
+          <span class="tag-text">DECRYPTION SESSION COMPLETE</span>
+          <span class="bracket">]</span>
+        </div>
+
+        <h2 class="results-title" id="results-rank">NEURAL ARCHITECT</h2>
+        <p class="results-subtitle" id="results-summary">
+          All three grid layers processed. Neural link telemetry recorded below.
+        </p>
+
+        <div class="results-stats">
+          <div class="stat-box">
+            <span class="mono-label">FINAL SCORE</span>
+            <strong class="stat-value accent-blue" id="final-score">0000</strong>
+          </div>
+          <div class="stat-box">
+            <span class="mono-label">PUZZLES SOLVED</span>
+            <strong class="stat-value accent-pink" id="final-solved">0 / 3</strong>
+          </div>
+          <div class="stat-box">
+            <span class="mono-label">ACCURACY</span>
+            <strong class="stat-value" id="final-accuracy">0%</strong>
+          </div>
+        </div>
+
+        <div class="results-breakdown" id="results-breakdown"></div>
+
+        <div class="results-actions">
+          <button type="button" class="start-btn results-primary-btn" id="play-again-btn">
+            <span class="btn-glow" aria-hidden="true"></span>
+            <span class="btn-scan" aria-hidden="true"></span>
+            <span class="btn-content">
+              <span class="btn-prefix">REBOOT //</span>
+              <span class="btn-label">PLAY AGAIN</span>
+            </span>
+          </button>
+
+          <button type="button" class="secondary-btn" id="home-btn">RETURN HOME</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Telemetry Bar -->
+    <footer class="bottom-hud">
+      <div class="signal-meter">
+        <span class="mono-label">BANDWIDTH</span>
+        <div class="meter-track" aria-hidden="true">
+          <span class="meter-fill"></span>
+        </div>
+        <span class="mono-label accent-blue">12.4 TB/S</span>
+      </div>
+      <div class="footer-note mono-label">
+        MINDTRACE PROTOCOL &bull; ENCRYPTED SESSION READY
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
