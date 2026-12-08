@@ -52,6 +52,11 @@
       </div>
 
       <div class="hud-group">
+        <div class="hud-xp-pill" title="Total Neural Experience">
+          <span class="mono-label accent-blue" id="hud-rank">RNK 01</span>
+          <span class="hud-divider" aria-hidden="true"></span>
+          <span class="mono-label accent-pink" id="hud-xp">0 XP</span>
+        </div>
         <span class="hud-clock mono-label" id="hud-clock">00:00:00 UTC</span>
         <button
           type="button"
@@ -143,6 +148,14 @@
         </div>
       </section>
 
+      <!-- Level Progression Selector -->
+      <section class="level-selector" aria-label="Select level">
+        <div class="difficulty-header">
+          <span class="mono-label">SECTOR_NODES // LEVEL PROGRESSION</span>
+        </div>
+        <div class="level-grid" id="level-grid" role="group" aria-label="Level selection"></div>
+      </section>
+
       <!-- Primary Call to Action -->
       <div class="cta-zone">
         <button type="button" class="start-btn" id="start-btn">
@@ -197,6 +210,46 @@
           <div class="card-bar"><span style="width: 94%"></span></div>
         </article>
       </section>
+
+      <!-- Operative Progression & Achievements Hub -->
+      <section class="progression-hub" aria-label="Operative progression and achievements">
+        <div class="xp-panel">
+          <div class="xp-panel-head">
+            <div class="xp-rank-block">
+              <span class="mono-label">OPERATIVE CLEARANCE</span>
+              <h2 class="xp-rank-title" id="profile-rank">LVL 01 // INITIATE</h2>
+            </div>
+            <div class="xp-metrics">
+              <div class="xp-metric">
+                <span class="mono-label">TOTAL XP</span>
+                <strong class="xp-metric-val accent-blue" id="profile-xp">0 XP</strong>
+              </div>
+              <div class="xp-metric">
+                <span class="mono-label">STREAK / BEST</span>
+                <strong class="xp-metric-val accent-pink" id="profile-streak">0x / 0x</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="xp-bar-wrap">
+            <div class="xp-bar-labels">
+              <span class="mono-label" id="xp-progress-label">0 / 100 XP TO NEXT RANK</span>
+              <span class="mono-label accent-blue" id="xp-progress-pct">0%</span>
+            </div>
+            <div class="xp-bar-track" aria-hidden="true">
+              <div class="xp-bar-fill" id="xp-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="achievements-panel">
+          <div class="achievements-head">
+            <span class="mono-label">ACHIEVEMENT_BADGES</span>
+            <span class="mono-label accent-blue" id="achievements-count">0 / 4 UNLOCKED</span>
+          </div>
+          <div class="achievements-grid" id="achievements-grid"></div>
+        </div>
+      </section>
     </main>
 
     <!-- Screen 2: Active Puzzle Chamber -->
@@ -215,6 +268,11 @@
         <div class="game-hud-item">
           <span class="mono-label">SCORE</span>
           <strong class="hud-value accent-pink" id="game-score">0000</strong>
+        </div>
+
+        <div class="game-hud-item">
+          <span class="mono-label">STREAK</span>
+          <strong class="hud-value streak-val" id="game-streak">0x</strong>
         </div>
 
         <button type="button" class="abort-btn" id="abort-btn">EXIT</button>
@@ -284,14 +342,39 @@
             <strong class="stat-value accent-pink" id="final-solved">0 / 3</strong>
           </div>
           <div class="stat-box">
+            <span class="mono-label">XP EARNED</span>
+            <strong class="stat-value accent-blue" id="final-xp">+0 XP</strong>
+          </div>
+          <div class="stat-box">
             <span class="mono-label">ACCURACY</span>
             <strong class="stat-value" id="final-accuracy">0%</strong>
+          </div>
+        </div>
+
+        <div class="results-unlock-banner" id="results-unlock-banner" hidden></div>
+
+        <div class="results-xp-bar">
+          <div class="xp-bar-labels">
+            <span class="mono-label" id="results-rank-label">LVL 01 // INITIATE</span>
+            <span class="mono-label accent-blue" id="results-total-xp">0 XP TOTAL</span>
+          </div>
+          <div class="xp-bar-track" aria-hidden="true">
+            <div class="xp-bar-fill" id="results-xp-fill"></div>
           </div>
         </div>
 
         <div class="results-breakdown" id="results-breakdown"></div>
 
         <div class="results-actions">
+          <button type="button" class="start-btn results-primary-btn" id="next-level-btn" hidden>
+            <span class="btn-glow" aria-hidden="true"></span>
+            <span class="btn-scan" aria-hidden="true"></span>
+            <span class="btn-content">
+              <span class="btn-prefix">ADVANCE //</span>
+              <span class="btn-label">NEXT LEVEL</span>
+            </span>
+          </button>
+
           <button type="button" class="start-btn results-primary-btn" id="play-again-btn">
             <span class="btn-glow" aria-hidden="true"></span>
             <span class="btn-scan" aria-hidden="true"></span>
@@ -320,6 +403,16 @@
       </div>
     </footer>
   </div>
+
+  <!-- Achievement Unlocked Toast Notification -->
+  <aside class="achievement-toast" id="achievement-toast" hidden aria-live="polite">
+    <div class="toast-icon" id="toast-icon" aria-hidden="true"></div>
+    <div class="toast-content">
+      <span class="mono-label accent-blue">ACHIEVEMENT UNLOCKED</span>
+      <strong class="toast-title" id="toast-title">FIRST TRACE</strong>
+      <p class="toast-desc" id="toast-desc">Solved your first puzzle.</p>
+    </div>
+  </aside>
 
   <script src="script.js"></script>
 </body>
